@@ -57,7 +57,7 @@ Every repo name starts with a prefix that says what stage it's at:
 | **`project-*`** | **A self-contained build** with a clear goal and end-to-end scope. An idea graduates from a playground once it has a defined problem, a design, and enough substance to stand on its own. |
 | **`platform-*`** | **Shared infrastructure.** Cloud platforms that other projects deploy onto and build on. They grow out of `playground-cloud-engineering`. |
 | **`sdk-*`** | **Standalone libraries.** When a library built in a playground becomes stable enough to publish and version, it moves into its own `sdk-*` repo. |
-| **`agents-*`** | **Standalone AI agents.** Self-contained AI agents (e.g., Google ADK) with their own tools, skills, and tests that graduate out of `playground-ai-engineering`. |
+| **`agent-*`** | **Standalone AI agents.** Self-contained AI agents (e.g., Google ADK) with their own tools, skills, and tests that graduate out of `playground-ai-engineering`. |
 | `tutorial-*` | Short, focused exercises for learning a single concept. |
 
 ```mermaid
@@ -75,7 +75,7 @@ flowchart LR
         PR["project-*\nEnd-to-End Builds\nClear Problem & Scope"]
         PL["platform-*\nShared Cloud Platforms\nIaC & GitOps Foundations"]
         SDK["sdk-*\nVersioned Libraries\nPublished & Reusable"]
-        AG["agents-*\nStandalone AI Agents\nADK Tools, Skills & Workflows"]
+        AG["agent-*\nStandalone AI Agents\nADK Tools, Skills & Workflows"]
     end
 
     N -->|"concepts & specs"| P
@@ -141,7 +141,7 @@ Each project inside a playground is self-contained, with no imports across proje
 ### AI Engineering
 | Project | What it does | Stack |
 |---|---|---|
-| [agents-obsidian-notes](https://github.com/x-ruiz/agents-obsidian-notes) | Google ADK URL-driven agent and bundled skill that turns YouTube videos, engineering blogs, and technical docs into Mastery Framework Obsidian notes or targeted Update Drafts. | Python, Google ADK, Gemini, SQLite, uv |
+| [agent-obsidian-notes](https://github.com/x-ruiz/agent-obsidian-notes) | Google ADK URL-driven agent and bundled skill that turns YouTube videos, engineering blogs, and technical docs into Mastery Framework Obsidian notes or targeted Update Drafts. | Python, Google ADK, Gemini, SQLite, uv |
 
 ## Tutorials & Learning
 
