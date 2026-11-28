@@ -41,7 +41,7 @@ I organize my learning in **[obsidian-notes](https://github.com/x-ruiz/obsidian-
 | **Information Security** | Secure coding, authN/Z, secrets management, threat modeling, compliance | KMS-encrypted state, Org Policies & keyless WIF auth in GCP Org bootstrap |
 | **Software Engineering** | Design principles & patterns, testing, build & CI/CD | Lakehouse SDK (SPI plugins, Template Method), LeetCode |
 | **System Resiliency** | Observability, fault tolerance, chaos engineering, incident response, DR | *Up next* |
-| **AI Engineering** | ML pipelines, agent development, MLOps, ethical AI | ADK agents in playground-ai-engineering |
+| **AI Engineering** | ML pipelines, agent development, MLOps, ethical AI | Obsidian notes ADK agent, ADK agents & skills in playground-ai-engineering |
 
 Notes and reading → hands-on experiments → real projects. The repos below are the hands-on part.
 
@@ -57,6 +57,7 @@ Every repo name starts with a prefix that says what stage it's at:
 | **`project-*`** | **A self-contained build** with a clear goal and end-to-end scope. An idea graduates from a playground once it has a defined problem, a design, and enough substance to stand on its own. |
 | **`platform-*`** | **Shared infrastructure.** Cloud platforms that other projects deploy onto and build on. They grow out of `playground-cloud-engineering`. |
 | **`sdk-*`** | **Standalone libraries.** When a library built in a playground becomes stable enough to publish and version, it moves into its own `sdk-*` repo. |
+| **`agents-*`** | **Standalone AI agents.** Self-contained AI agents (e.g., Google ADK) with their own tools, skills, and tests that graduate out of `playground-ai-engineering`. |
 | `tutorial-*` | Short, focused exercises for learning a single concept. |
 
 ```mermaid
@@ -74,16 +75,19 @@ flowchart LR
         PR["project-*\nEnd-to-End Builds\nClear Problem & Scope"]
         PL["platform-*\nShared Cloud Platforms\nIaC & GitOps Foundations"]
         SDK["sdk-*\nVersioned Libraries\nPublished & Reusable"]
+        AG["agents-*\nStandalone AI Agents\nADK Tools, Skills & Workflows"]
     end
 
     N -->|"concepts & specs"| P
     P ==>|"clear goal & scope"| PR
     P ==>|"shared infrastructure"| PL
     P ==>|"reusable library"| SDK
+    P ==>|"standalone agent"| AG
     PL -.->|"hosts"| PR
     SDK -.->|"used by"| PR
     SDK -.->|"used by"| PL
     PR -.->|"lessons learned"| N
+    AG -.->|"stages notes"| N
 
     classDef core fill:#2E1065,stroke:#A855F7,stroke-width:2px,color:#F5F3FF
     classDef service fill:#18181B,stroke:#7C3AED,stroke-width:1.5px,color:#F4F4F5
@@ -91,7 +95,7 @@ flowchart LR
 
     class P core
     class N store
-    class PR,PL,SDK service
+    class PR,PL,SDK,AG service
 
     style Knowledge fill:#18181B,stroke:#52525B,stroke-width:1.25px,stroke-dasharray:5 4,color:#A1A1AA
     style Incubator fill:#16141F,stroke:#6D28D9,stroke-width:1.25px,stroke-dasharray:4 3,color:#C4B5FD
@@ -133,6 +137,11 @@ Each project inside a playground is self-contained, with no imports across proje
 | [project-go-image-uploader](https://github.com/x-ruiz/project-go-image-uploader) | A containerized web app for uploading images to Google Cloud Storage. | Go, Gin, GCS, Docker |
 | [cli-gcp-environment-configuration](https://github.com/x-ruiz/cli-gcp-environment-configuration) | A Python CLI that automates setting up a new GCP project environment. | Python, GCP |
 | [backstage-ansible-awx](https://github.com/x-ruiz/backstage-ansible-awx) | A Backstage developer-portal plugin that integrates Ansible AWX. | TypeScript, Backstage |
+
+### AI Engineering
+| Project | What it does | Stack |
+|---|---|---|
+| [agents-obsidian-notes](https://github.com/x-ruiz/agents-obsidian-notes) | Google ADK URL-driven agent and bundled skill that turns YouTube videos, engineering blogs, and technical docs into Mastery Framework Obsidian notes or targeted Update Drafts. | Python, Google ADK, Gemini, SQLite, uv |
 
 ## Tutorials & Learning
 
