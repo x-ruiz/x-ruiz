@@ -36,9 +36,9 @@ I organize my learning in **[obsidian-notes](https://github.com/x-ruiz/obsidian-
 
 | Category | Focus areas | Where it shows up in my repos |
 |---|---|---|
-| **Cloud Infrastructure** | Architecture design, IaC, containers, networking, cloud services | Google Cloud foundation, Unified data platform, Steam analytics platform, GCP env CLI, container from scratch |
+| **Cloud Infrastructure** | Architecture design, IaC, containers, networking, cloud services | GCP Org bootstrap, Unified data platform, Steam analytics platform, GCP env CLI, container from scratch |
 | **Data Processing** | ETL/ELT, big data frameworks, storage, streaming, data quality | Lakehouse SDK, Premier League, F1, CTA tracker, Airflow ETL |
-| **Information Security** | Secure coding, authN/Z, secrets management, threat modeling, compliance | playground-information-security; KMS-encrypted state, Org Policies & keyless WIF auth in the Google Cloud foundation |
+| **Information Security** | Secure coding, authN/Z, secrets management, threat modeling, compliance | KMS-encrypted state, Org Policies & keyless WIF auth in GCP Org bootstrap |
 | **Software Engineering** | Design principles & patterns, testing, build & CI/CD | Lakehouse SDK (SPI plugins, Template Method), LeetCode |
 | **System Resiliency** | Observability, fault tolerance, chaos engineering, incident response, DR | *Up next* |
 | **AI Engineering** | ML pipelines, agent development, MLOps, ethical AI | Obsidian notes ADK agent, ADK agents & skills in playground-ai-engineering |
@@ -55,8 +55,7 @@ Every repo name starts with a prefix that says what stage it's at:
 |---|---|
 | **`playground-*`** | **Where everything starts.** Incubator monorepos, one per discipline: data, cloud, and AI engineering. Here I prototype, write specs, take notes from books and courses, and iterate fast with no pressure to be "done." |
 | **`project-*`** | **A self-contained build** with a clear goal and end-to-end scope. An idea graduates from a playground once it has a defined problem, a design, and enough substance to stand on its own. |
-| **`foundation-*`** | **Cloud landing zones.** One per cloud: the organization, folders, policies, encrypted state, and keyless CI identity that every platform is built on. They grow out of `playground-cloud-engineering`. |
-| **`platform-*`** | **Shared infrastructure.** Cloud platforms that run on a foundation and that other projects deploy onto and build on. They grow out of `playground-cloud-engineering`. |
+| **`platform-*`** | **Shared infrastructure.** Cloud platforms that other projects deploy onto and build on. They grow out of `playground-cloud-engineering`. |
 | **`sdk-*`** | **Standalone libraries.** When a library built in a playground becomes stable enough to publish and version, it moves into its own `sdk-*` repo. |
 | **`agent-*`** | **Standalone AI agents.** Self-contained AI agents (e.g., Google ADK) with their own tools, skills, and tests that graduate out of `playground-ai-engineering`. |
 | `tutorial-*` | Short, focused exercises for learning a single concept. |
@@ -74,17 +73,14 @@ flowchart LR
 
     subgraph Graduated["3. Standalone Repositories"]
         PR["project-*\nEnd-to-End Builds\nClear Problem & Scope"]
-        FD["foundation-*\nCloud Landing Zones\nOrg · Policies · Keyless CI"]
-        PL["platform-*\nShared Cloud Platforms\nIaC & GitOps"]
+        PL["platform-*\nShared Cloud Platforms\nIaC & GitOps Foundations"]
         SDK["sdk-*\nVersioned Libraries\nPublished & Reusable"]
         AG["agent-*\nStandalone AI Agents\nADK Tools, Skills & Workflows"]
     end
 
     N -->|"concepts & specs"| P
     P ==>|"clear goal & scope"| PR
-    P ==>|"cloud landing zone"| FD
     P ==>|"shared infrastructure"| PL
-    FD -.->|"hosts"| PL
     P ==>|"reusable library"| SDK
     P ==>|"standalone agent"| AG
     PL -.->|"hosts"| PR
@@ -99,7 +95,7 @@ flowchart LR
 
     class P core
     class N store
-    class FD,PR,PL,SDK,AG service
+    class PR,PL,SDK,AG service
 
     style Knowledge fill:#18181B,stroke:#52525B,stroke-width:1.25px,stroke-dasharray:5 4,color:#A1A1AA
     style Incubator fill:#16141F,stroke:#6D28D9,stroke-width:1.25px,stroke-dasharray:4 3,color:#C4B5FD
@@ -118,9 +114,8 @@ Each project inside a playground is self-contained, with no imports across proje
 | Repo | What's inside |
 |---|---|
 | [playground-data-engineering](https://github.com/x-ruiz/playground-data-engineering) | The Lakehouse SDK, a weather pipeline, and notes from *Spark: The Definitive Guide* and *Taming Big Data* |
-| [playground-cloud-engineering](https://github.com/x-ruiz/playground-cloud-engineering) | Infrastructure-as-code and GitOps patterns. Graduated: [`foundation-google-cloud`](https://github.com/x-ruiz/foundation-google-cloud) and [`platform-unified-data`](https://github.com/x-ruiz/platform-unified-data) |
+| [playground-cloud-engineering](https://github.com/x-ruiz/playground-cloud-engineering) | Infrastructure-as-code and GitOps patterns. Graduated: [`platform-gcp-org-bootstrap`](https://github.com/x-ruiz/platform-gcp-org-bootstrap) and [`platform-unified-data`](https://github.com/x-ruiz/platform-unified-data) |
 | [playground-ai-engineering](https://github.com/x-ruiz/playground-ai-engineering) | Google ADK agents and agent skills |
-| [playground-information-security](https://github.com/x-ruiz/playground-information-security) | Security platforms and practices: secrets management, identity and access, secure supply chain |
 
 ## Projects
 
@@ -136,8 +131,8 @@ Each project inside a playground is self-contained, with no imports across proje
 ### Cloud & Platform Engineering
 | Project | What it does | Stack |
 |---|---|---|
-| [foundation-google-cloud](https://github.com/x-ruiz/foundation-google-cloud) | Google Cloud landing zone, generalized in OpenTofu: Seed project, Cloud KMS-encrypted GCS state, multi-folder & Org Policies, and per-folder keyless GitHub Actions WIF. | OpenTofu, GCP, Cloud KMS, WIF, GitHub Actions |
-| [platform-unified-data](https://github.com/x-ruiz/platform-unified-data) | GCP unified data platform running on `foundation-google-cloud`: separately released platform and domains stacks, keyless GitOps CI/CD with tag-promoted `dev` → `uat` → `prod`, and per-domain Bronze lakehouse storage (BigLake Iceberg catalog, BigQuery connection) onboarded from `domain.yaml` manifests. | OpenTofu, Terragrunt, GCP, BigLake, WIF, GitHub Actions |
+| [platform-gcp-org-bootstrap](https://github.com/x-ruiz/platform-gcp-org-bootstrap) | Generalized OpenTofu GCP Organization bootstrap: Seed project, Cloud KMS-encrypted GCS state, multi-folder & Org Policies, and per-folder keyless GitHub Actions WIF. | OpenTofu, GCP, Cloud KMS, WIF, GitHub Actions |
+| [platform-unified-data](https://github.com/x-ruiz/platform-unified-data) | GCP unified data platform: separately released platform and domains stacks, keyless GitOps CI/CD with tag-promoted `dev` → `uat` → `prod`, and per-domain Bronze lakehouse storage (BigLake Iceberg catalog, BigQuery connection) onboarded from `domain.yaml` manifests. | OpenTofu, Terragrunt, GCP, BigLake, WIF, GitHub Actions |
 | [project-steam-analytics-platform](https://github.com/x-ruiz/project-steam-analytics-platform) | A Steam gaming analytics app with a Go (Gin) API, a React + Nivo charts frontend, and GCP infrastructure provisioned with Terraform. | Go, React, Terraform, GCP |
 | [project-go-image-uploader](https://github.com/x-ruiz/project-go-image-uploader) | A containerized web app for uploading images to Google Cloud Storage. | Go, Gin, GCS, Docker |
 | [cli-gcp-environment-configuration](https://github.com/x-ruiz/cli-gcp-environment-configuration) | A Python CLI that automates setting up a new GCP project environment. | Python, GCP |
