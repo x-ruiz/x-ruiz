@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/Clouds-GCP%20%7C%20AWS-52525B?style=flat-square&labelColor=18181B" alt="Clouds: GCP and AWS"/>
 </p>
 
-Data engineer focused on **lakehouse architectures, streaming & batch pipelines, and cloud data platforms** on GCP and AWS.
+Platform engineer focused on **lakehouse architectures, streaming & batch pipelines, and cloud data platforms** on GCP and AWS.
 
 **Currently working on:** a cloud-agnostic Apache Iceberg lakehouse SDK in Java, a GitOps-managed unified data platform on GCP, and AI agents built with Google ADK.
 
