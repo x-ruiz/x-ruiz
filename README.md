@@ -114,7 +114,7 @@ Each project inside a playground is self-contained, with no imports across proje
 | Repo | What's inside |
 |---|---|
 | [playground-data-engineering](https://github.com/x-ruiz/playground-data-engineering) | The Lakehouse SDK, a weather pipeline, and notes from *Spark: The Definitive Guide* and *Taming Big Data* |
-| [playground-cloud-engineering](https://github.com/x-ruiz/playground-cloud-engineering) | Infrastructure-as-code and GitOps patterns. Graduated: [`platform_gcp_org_bootstrap`](https://github.com/x-ruiz/platform_gcp_org_bootstrap) and [`platform_unified_data`](https://github.com/x-ruiz/platform_unified_data) |
+| [playground-cloud-engineering](https://github.com/x-ruiz/playground-cloud-engineering) | Infrastructure-as-code and GitOps patterns. Graduated: [`platform-gcp-org-bootstrap`](https://github.com/x-ruiz/platform-gcp-org-bootstrap) and [`platform-unified-data`](https://github.com/x-ruiz/platform-unified-data) |
 | [playground-ai-engineering](https://github.com/x-ruiz/playground-ai-engineering) | Google ADK agents and agent skills |
 
 ## Projects
@@ -131,8 +131,8 @@ Each project inside a playground is self-contained, with no imports across proje
 ### Cloud & Platform Engineering
 | Project | What it does | Stack |
 |---|---|---|
-| [platform_gcp_org_bootstrap](https://github.com/x-ruiz/platform_gcp_org_bootstrap) | Generalized OpenTofu GCP Organization bootstrap: Seed project, Cloud KMS-encrypted GCS state, multi-folder & Org Policies, and per-folder keyless GitHub Actions WIF. | OpenTofu, GCP, Cloud KMS, WIF, GitHub Actions |
-| [platform_unified_data](https://github.com/x-ruiz/platform_unified_data) | GCP unified data platform: separately released platform and domains stacks, keyless GitOps CI/CD with tag-promoted `dev` → `uat` → `prod`, and per-domain Bronze lakehouse storage (BigLake Iceberg catalog, BigQuery connection) onboarded from `domain.yaml` manifests. | OpenTofu, Terragrunt, GCP, BigLake, WIF, GitHub Actions |
+| [platform-gcp-org-bootstrap](https://github.com/x-ruiz/platform-gcp-org-bootstrap) | Generalized OpenTofu GCP Organization bootstrap: Seed project, Cloud KMS-encrypted GCS state, multi-folder & Org Policies, and per-folder keyless GitHub Actions WIF. | OpenTofu, GCP, Cloud KMS, WIF, GitHub Actions |
+| [platform-unified-data](https://github.com/x-ruiz/platform-unified-data) | GCP unified data platform: separately released platform and domains stacks, keyless GitOps CI/CD with tag-promoted `dev` → `uat` → `prod`, and per-domain Bronze lakehouse storage (BigLake Iceberg catalog, BigQuery connection) onboarded from `domain.yaml` manifests. | OpenTofu, Terragrunt, GCP, BigLake, WIF, GitHub Actions |
 | [project-steam-analytics-platform](https://github.com/x-ruiz/project-steam-analytics-platform) | A Steam gaming analytics app with a Go (Gin) API, a React + Nivo charts frontend, and GCP infrastructure provisioned with Terraform. | Go, React, Terraform, GCP |
 | [project-go-image-uploader](https://github.com/x-ruiz/project-go-image-uploader) | A containerized web app for uploading images to Google Cloud Storage. | Go, Gin, GCS, Docker |
 | [cli-gcp-environment-configuration](https://github.com/x-ruiz/cli-gcp-environment-configuration) | A Python CLI that automates setting up a new GCP project environment. | Python, GCP |
