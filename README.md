@@ -104,16 +104,13 @@ flowchart LR
 
 Each project inside a playground is self-contained, with no imports across projects. That way it can be split out into its own repo, along with its CI workflows, when it's ready.
 
-**Graduations in progress:**
-- **`sdk_lakehouse` → `sdk-lakehouse`:** the [Lakehouse SDK](https://github.com/x-ruiz/playground-data-engineering/tree/main/maven_projects/sdk_lakehouse) is being developed through specs and iteration in `playground-data-engineering`. Its name already follows the `sdk-*` convention, so it keeps the same name when it moves out.
-
 <img src="assets/divider.svg" width="100%" alt=""/>
 
 ## Playgrounds
 
 | Repo | What's inside |
 |---|---|
-| [playground-data-engineering](https://github.com/x-ruiz/playground-data-engineering) | The Lakehouse SDK, a weather pipeline, and notes from *Spark: The Definitive Guide* and *Taming Big Data* |
+| [playground-data-engineering](https://github.com/x-ruiz/playground-data-engineering) | A weather pipeline and notes from *Spark: The Definitive Guide* and *Taming Big Data*. Graduated: [`sdk-lakehouse`](https://github.com/x-ruiz/sdk-lakehouse) |
 | [playground-cloud-engineering](https://github.com/x-ruiz/playground-cloud-engineering) | Infrastructure-as-code and GitOps patterns. Graduated: [`platform-gcp-org-bootstrap`](https://github.com/x-ruiz/platform-gcp-org-bootstrap) and [`platform-unified-data`](https://github.com/x-ruiz/platform-unified-data) |
 | [playground-ai-engineering](https://github.com/x-ruiz/playground-ai-engineering) | Google ADK agents and agent skills |
 
@@ -127,6 +124,7 @@ Each project inside a playground is self-contained, with no imports across proje
 | [project-cta-tracker](https://github.com/x-ruiz/project-cta-tracker) | Streams real-time transit data: a Python producer publishes to Kafka and a Flink job consumes it. | Python, Kafka, Flink, Java |
 | [project-market-data-airflow-etl](https://github.com/x-ruiz/project-market-data-airflow-etl) | Airflow DAGs that extract and process market data. | Python, Airflow |
 | [project-apple-analysis](https://github.com/x-ruiz/project-apple-analysis) | An introductory extract → transform → load pipeline built with factory-pattern classes, run on Databricks. | Python, PySpark, Databricks |
+| [sdk-lakehouse](https://github.com/x-ruiz/sdk-lakehouse) | Java SDK for declarative GitOps of lakehouse namespaces and tables across Apache Iceberg catalogs (local Docker + MinIO, AWS REST, GCP BigLake) via YAML specs and a `ServiceLoader` catalog SPI. | Java 17, Maven, Apache Iceberg, MinIO, BigLake |
 
 ### Cloud & Platform Engineering
 | Project | What it does | Stack |
