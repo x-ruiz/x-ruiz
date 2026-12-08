@@ -55,10 +55,13 @@ Every repo name starts with a prefix that says what stage it's at:
 |---|---|
 | **`playground-*`** | **Where everything starts.** Incubator monorepos, one per discipline: data, cloud, and AI engineering. Here I prototype, write specs, take notes from books and courses, and iterate fast with no pressure to be "done." |
 | **`project-*`** | **A self-contained build** with a clear goal and end-to-end scope. An idea graduates from a playground once it has a defined problem, a design, and enough substance to stand on its own. |
-| **`platform-*`** | **Shared infrastructure.** Cloud platforms that other projects deploy onto and build on. They grow out of `playground-cloud-engineering`. |
+| **`foundation-*`** | **The org-level base, one per cloud.** Sets up the cloud organization itself: folders, org policies, keyless CI identity, and encrypted state. Every platform is built on a foundation. |
+| **`platform-*`** | **Shared infrastructure built on a foundation.** Services that other projects deploy onto and build on, each with a short acronym (e.g. UDP, USP). They grow out of the `playground-*` repos. |
 | **`sdk-*`** | **Standalone libraries.** When a library built in a playground becomes stable enough to publish and version, it moves into its own `sdk-*` repo. |
 | **`agent-*`** | **Standalone AI agents.** Self-contained AI agents (e.g., Google ADK) with their own tools, skills, and tests that graduate out of `playground-ai-engineering`. |
 | `tutorial-*` | Short, focused exercises for learning a single concept. |
+
+**Foundations vs. platforms:** a *foundation* is set up once per cloud and owns the organization-level base. *Platforms* are built on top of a foundation and deliver a capability, such as data (UDP) or secrets (USP). Platforms are named for what they do, not the technology behind them; a foundation is named for the cloud it sets up (e.g. `foundation-google-cloud`, GCF).
 
 ```mermaid
 %%{init: {"theme": "base", "themeCSS": "svg { background-color: #09090B !important; border-radius: 8px; }", "themeVariables": {"darkMode": true, "background": "#09090B", "mainBkg": "#18181B", "textColor": "#F4F4F5", "primaryColor": "#18181B", "primaryTextColor": "#F4F4F5", "primaryBorderColor": "#7C3AED", "lineColor": "#A855F7", "secondaryColor": "#16141F", "tertiaryColor": "#0F0F14", "edgeLabelBackground": "#18181B", "clusterBkg": "#0F0F14", "clusterBorder": "#52525B", "titleColor": "#D8B4FE", "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif", "fontSize": "13px"}, "flowchart": {"curve": "basis", "nodeSpacing": 42, "rankSpacing": 56, "padding": 14}}}%%
@@ -73,14 +76,17 @@ flowchart LR
 
     subgraph Graduated["3. Standalone Repositories"]
         PR["project-*\nEnd-to-End Builds\nClear Problem & Scope"]
-        PL["platform-*\nShared Cloud Platforms\nIaC & GitOps Foundations"]
+        FD["foundation-*\nOrg-Level Base · One per Cloud\nOrgs · Policies · Keyless CI"]
+        PL["platform-*\nShared Platforms\nBuilt on a Foundation"]
         SDK["sdk-*\nVersioned Libraries\nPublished & Reusable"]
         AG["agent-*\nStandalone AI Agents\nADK Tools, Skills & Workflows"]
     end
 
     N -->|"concepts & specs"| P
     P ==>|"clear goal & scope"| PR
+    P ==>|"org foundation"| FD
     P ==>|"shared infrastructure"| PL
+    FD -.->|"underpins"| PL
     P ==>|"reusable library"| SDK
     P ==>|"standalone agent"| AG
     PL -.->|"hosts"| PR
@@ -95,7 +101,7 @@ flowchart LR
 
     class P core
     class N store
-    class PR,PL,SDK,AG service
+    class PR,FD,PL,SDK,AG service
 
     style Knowledge fill:#18181B,stroke:#52525B,stroke-width:1.25px,stroke-dasharray:5 4,color:#A1A1AA
     style Incubator fill:#16141F,stroke:#6D28D9,stroke-width:1.25px,stroke-dasharray:4 3,color:#C4B5FD
@@ -110,9 +116,10 @@ Each project inside a playground is self-contained, with no imports across proje
 
 | Repo | What's inside |
 |---|---|
-| [playground-data-engineering](https://github.com/x-ruiz/playground-data-engineering) | A weather pipeline and notes from *Spark: The Definitive Guide* and *Taming Big Data*. Graduated: [`sdk-lakehouse`](https://github.com/x-ruiz/sdk-lakehouse) |
-| [playground-cloud-engineering](https://github.com/x-ruiz/playground-cloud-engineering) | Infrastructure-as-code and GitOps patterns. Graduated: [`platform-gcp-org-bootstrap`](https://github.com/x-ruiz/platform-gcp-org-bootstrap) and [`platform-unified-data`](https://github.com/x-ruiz/platform-unified-data) |
+| [playground-data-engineering](https://github.com/x-ruiz/playground-data-engineering) | The Lakehouse SDK, a weather pipeline, and notes from *Spark: The Definitive Guide* and *Taming Big Data* |
+| [playground-cloud-engineering](https://github.com/x-ruiz/playground-cloud-engineering) | Infrastructure-as-code and GitOps patterns. Graduated: [`foundation-google-cloud`](https://github.com/x-ruiz/foundation-google-cloud) and [`platform-unified-data`](https://github.com/x-ruiz/platform-unified-data) |
 | [playground-ai-engineering](https://github.com/x-ruiz/playground-ai-engineering) | Google ADK agents and agent skills |
+| [playground-information-security](https://github.com/x-ruiz/playground-information-security) | Secrets management and identity: the Unified Secrets Platform (USP, backed by Infisical with keyless GitHub OIDC) |
 
 ## Projects
 
@@ -129,7 +136,7 @@ Each project inside a playground is self-contained, with no imports across proje
 ### Cloud & Platform Engineering
 | Project | What it does | Stack |
 |---|---|---|
-| [platform-gcp-org-bootstrap](https://github.com/x-ruiz/platform-gcp-org-bootstrap) | Generalized OpenTofu GCP Organization bootstrap: Seed project, Cloud KMS-encrypted GCS state, multi-folder & Org Policies, and per-folder keyless GitHub Actions WIF. | OpenTofu, GCP, Cloud KMS, WIF, GitHub Actions |
+| [foundation-google-cloud](https://github.com/x-ruiz/foundation-google-cloud) | **GCF (Google Cloud Foundation)**, the base every GCP platform builds on. Generalized OpenTofu GCP Organization bootstrap: Seed project, Cloud KMS-encrypted GCS state, multi-folder & Org Policies, and per-folder keyless GitHub Actions WIF. | OpenTofu, GCP, Cloud KMS, WIF, GitHub Actions |
 | [platform-unified-data](https://github.com/x-ruiz/platform-unified-data) | GCP unified data platform: separately released platform and domains stacks, keyless GitOps CI/CD with tag-promoted `dev` → `uat` → `prod`, and per-domain Bronze lakehouse storage (BigLake Iceberg catalog, BigQuery connection) onboarded from `domain.yaml` manifests. | OpenTofu, Terragrunt, GCP, BigLake, WIF, GitHub Actions |
 | [project-steam-analytics-platform](https://github.com/x-ruiz/project-steam-analytics-platform) | A Steam gaming analytics app with a Go (Gin) API, a React + Nivo charts frontend, and GCP infrastructure provisioned with Terraform. | Go, React, Terraform, GCP |
 | [project-go-image-uploader](https://github.com/x-ruiz/project-go-image-uploader) | A containerized web app for uploading images to Google Cloud Storage. | Go, Gin, GCS, Docker |
