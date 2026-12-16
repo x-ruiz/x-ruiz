@@ -39,7 +39,7 @@ I organize my learning in **[obsidian-notes](https://github.com/x-ruiz/obsidian-
 | **Cloud Infrastructure** | Architecture design, IaC, containers, networking, cloud services | GCP Org bootstrap, Unified data platform, Steam analytics platform, GCP env CLI, container from scratch |
 | **Data Processing** | ETL/ELT, big data frameworks, storage, streaming, data quality | Lakehouse SDK, Premier League, F1, CTA tracker, Airflow ETL |
 | **Information Security** | Secure coding, authN/Z, secrets management, threat modeling, compliance | KMS-encrypted state, Org Policies & keyless WIF auth in GCP Org bootstrap |
-| **Software Engineering** | Design principles & patterns, testing, build & CI/CD | Lakehouse SDK (SPI plugins, Template Method), LeetCode |
+| **Software Engineering** | Design principles & patterns, testing, build & CI/CD | Lakehouse SDK (SPI plugins, Template Method), LeetCode, GRE study tool in playground-software-engineering |
 | **System Resiliency** | Observability, fault tolerance, chaos engineering, incident response, DR | *Up next* |
 | **AI Engineering** | ML pipelines, agent development, MLOps, ethical AI | Obsidian notes ADK agent, ADK agents & skills in playground-ai-engineering |
 
@@ -53,7 +53,7 @@ Every repo name starts with a prefix that says what stage it's at:
 
 | Prefix | Purpose |
 |---|---|
-| **`playground-*`** | **Where everything starts.** Incubator monorepos, one per discipline: data, cloud, and AI engineering. Here I prototype, write specs, take notes from books and courses, and iterate fast with no pressure to be "done." |
+| **`playground-*`** | **Where everything starts.** Incubator monorepos, one per discipline: data, cloud, software, and AI engineering. Here I prototype, write specs, take notes from books and courses, and iterate fast with no pressure to be "done." |
 | **`project-*`** | **A self-contained build** with a clear goal and end-to-end scope. An idea graduates from a playground once it has a defined problem, a design, and enough substance to stand on its own. |
 | **`foundation-*`** | **The org-level base, one per cloud.** Sets up the cloud organization itself: folders, org policies, keyless CI identity, and encrypted state. Every platform is built on a foundation. |
 | **`platform-*`** | **Shared infrastructure built on a foundation.** Services that other projects deploy onto and build on, each with a short acronym (e.g. UDP, USP). They grow out of the `playground-*` repos. |
@@ -71,7 +71,7 @@ flowchart LR
     end
 
     subgraph Incubator["2. Discipline Monorepos"]
-        P["playground-*\nData · Cloud · AI Monorepos\nPrototype & Iterate · Self-Contained"]
+        P["playground-*\nData · Cloud · Software · AI Monorepos\nPrototype & Iterate · Self-Contained"]
     end
 
     subgraph Graduated["3. Standalone Repositories"]
@@ -118,6 +118,7 @@ Each project inside a playground is self-contained, with no imports across proje
 |---|---|
 | [playground-data-engineering](https://github.com/x-ruiz/playground-data-engineering) | The Lakehouse SDK, a weather pipeline, and notes from *Spark: The Definitive Guide* and *Taming Big Data* |
 | [playground-cloud-engineering](https://github.com/x-ruiz/playground-cloud-engineering) | Infrastructure-as-code and GitOps patterns. Graduated: [`foundation-google-cloud`](https://github.com/x-ruiz/foundation-google-cloud) and [`platform-unified-data`](https://github.com/x-ruiz/platform-unified-data) |
+| [playground-software-engineering](https://github.com/x-ruiz/playground-software-engineering) | Application and software design prototypes, starting with a GRE study tool (frontend UI) |
 | [playground-ai-engineering](https://github.com/x-ruiz/playground-ai-engineering) | Google ADK agents and agent skills |
 | [playground-information-security](https://github.com/x-ruiz/playground-information-security) | Secrets management and identity: the Unified Secrets Platform (USP, backed by Infisical with keyless GitHub OIDC) |
 
