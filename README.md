@@ -39,7 +39,7 @@ I organize my learning in **[obsidian-notes](https://github.com/x-ruiz/obsidian-
 | **Cloud Infrastructure** | Architecture design, IaC, containers, networking, cloud services | GCP Org bootstrap, Unified data platform, Steam analytics platform, GCP env CLI, container from scratch |
 | **Data Processing** | ETL/ELT, big data frameworks, storage, streaming, data quality | Lakehouse SDK, Premier League, F1, CTA tracker, Airflow ETL |
 | **Information Security** | Secure coding, authN/Z, secrets management, threat modeling, compliance | KMS-encrypted state, Org Policies & keyless WIF auth in GCP Org bootstrap |
-| **Software Engineering** | Design principles & patterns, testing, build & CI/CD | Lakehouse SDK (SPI plugins, Template Method), LeetCode, GRE study tool in playground-software-engineering |
+| **Software Engineering** | Design principles & patterns, testing, build & CI/CD | Lakehouse SDK (SPI plugins, Template Method), LeetCode, GRE Compass |
 | **System Resiliency** | Observability, fault tolerance, chaos engineering, incident response, DR | *Up next* |
 | **AI Engineering** | ML pipelines, agent development, MLOps, ethical AI | Obsidian notes ADK agent, ADK agents & skills in playground-ai-engineering |
 
@@ -118,7 +118,7 @@ Each project inside a playground is self-contained, with no imports across proje
 |---|---|
 | [playground-data-engineering](https://github.com/x-ruiz/playground-data-engineering) | The Lakehouse SDK, a weather pipeline, and notes from *Spark: The Definitive Guide* and *Taming Big Data* |
 | [playground-cloud-engineering](https://github.com/x-ruiz/playground-cloud-engineering) | Infrastructure-as-code and GitOps patterns. Graduated: [`foundation-google-cloud`](https://github.com/x-ruiz/foundation-google-cloud) and [`platform-unified-data`](https://github.com/x-ruiz/platform-unified-data) |
-| [playground-software-engineering](https://github.com/x-ruiz/playground-software-engineering) | Application and software design prototypes, starting with a GRE study tool (frontend UI) |
+| [playground-software-engineering](https://github.com/x-ruiz/playground-software-engineering) | Application and software design prototypes. Graduated: [`project-gre-compass`](https://github.com/x-ruiz/project-gre-compass) |
 | [playground-ai-engineering](https://github.com/x-ruiz/playground-ai-engineering) | Google ADK agents and agent skills |
 | [playground-information-security](https://github.com/x-ruiz/playground-information-security) | Secrets management and identity: the Unified Secrets Platform (USP, backed by Infisical with keyless GitHub OIDC) |
 
@@ -143,6 +143,11 @@ Each project inside a playground is self-contained, with no imports across proje
 | [project-go-image-uploader](https://github.com/x-ruiz/project-go-image-uploader) | A containerized web app for uploading images to Google Cloud Storage. | Go, Gin, GCS, Docker |
 | [cli-gcp-environment-configuration](https://github.com/x-ruiz/cli-gcp-environment-configuration) | A Python CLI that automates setting up a new GCP project environment. | Python, GCP |
 | [backstage-ansible-awx](https://github.com/x-ruiz/backstage-ansible-awx) | A Backstage developer-portal plugin that integrates Ansible AWX. | TypeScript, Backstage |
+
+### Software Engineering
+| Project | What it does | Stack |
+|---|---|---|
+| [project-gre-compass](https://github.com/x-ruiz/project-gre-compass) | A local, AI-driven GRE prep analyzer. Upload graded practice sets (PDF or screenshots) and it logs scores and topics, explains why each miss happened, keeps a test-day study guide, and charts causes and strengths. Google sign-in with separate data per account. Built spec-first. | Python, FastAPI, SQLite, Claude API, Google OAuth |
 
 ### AI Engineering
 | Project | What it does | Stack |
